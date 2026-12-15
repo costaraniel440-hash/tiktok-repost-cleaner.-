@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok Repost Cleaner</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  background: #101018;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+main {
+  max-width: 420px;
+  margin: 35px auto;
+  background: #1d1d29;
+  padding: 25px;
+  border-radius: 20px;
+}
+h1 { color: #ff477e; }
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 30px 0;
+}
+.number { font-size: 30px; font-weight: bold; }
+button {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+.start { background: #ff477e; color: white; }
+.remove { background: #343447; color: white; }
+.stop { background: #555; color: white; }
+.bar {
+  background: #393947;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#progress {
+  background: #ff477e;
+  width: 0%;
+  height: 100%;
+}
+small { color: #aaa; }
+</style>
+</head>
+<body>
+<main>
+<h1>Repost Cleaner</h1>
+<p>Controle suas republicações do TikTok</p>
+
+<div class="stats">
+  <div>
+    <div class="number" id="done">0</div>
+    <small>Removidas</small>
+  </div>
+  <div>
+    <div class="number" id="left">200</div>
+    <small>Pendentes</small>
+  </div>
+</div>
+
+<div class="bar">
+  <div id="progress"></div>
+</div>
+<p id="status">Pronto para começar</p>
+
+<button class="start" onclick="start()">INICIAR LIMPEZA</button>
+<button class="remove" onclick="removeOne()">MARCAR UMA REMOVIDA</button>
+<button class="stop" onclick="stop()">PARAR</button>
+
+<p><small>Remova a republicação manualmente no TikTok e depois marque aqui.</small></p>
+</main>
+
+<script>
+let total = 200;
+let done = Number(localStorage.getItem("done") || 0);
+let running = false;
+
+function update() {
+  done = Math.min(done, total);
+  document.getElementById("done").textContent = done;
+  document.getElementById("left").textContent = total - done;
+  document.getElementById("progress").style.width =
+    (done / total * 100) + "%";
+  localStorage.setItem("done", done);
+}
+
+function start() {
+  running = true;
+  document.getElementById("status").textContent =
+    "Limpeza iniciada. Abra o TikTok e remova manualmente.";
+}
+
+function removeOne() {
+  if (!running) {
+    document.getElementById("status").textContent =
+      "Toque em iniciar primeiro.";
+    return;
+  }
+  if (done < total) done++;
+  update();
+  document.getElementById("status").textContent =
+    done === total ? "Todas as 200 foram marcadas!" : "Progresso atualizado.";
+}
+
+function stop() {
+  running = false;
+  document.getElementById("status").textContent = "Limpeza pausada.";
+}
+
+update();
+</script>
+</body>
+</html>
